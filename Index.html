@@ -1101,11 +1101,6 @@
           <div id="tickerTrack" class="ticker-track"></div>
         </div>
 
-        <div class="hero-actions">
-          <a class="btn" href="#featured">KERR HUB</a>
-          <a class="btn secondary" href="#places">Get script</a>
-        </div>
-
         <div class="search">
           <input id="searchInput" type="search" placeholder="Search script, place, status, tag..." autocomplete="off" />
           <button id="searchBtn" type="button">Go</button>
@@ -1257,7 +1252,7 @@
             version: "v1.0",
             tags: ["Murder Mystery 2", "MM2", "Working", "Loader", "Mobile", "PC"],
             searchTags: ["mm2", "murder mystery", "murder mystery 2", "kerr hub"],
-            detail: "Kerr Hub loader script for Murder Mystery 2.,",
+            detail: "Kerr Hub loader script for Murder Mystery 2.",
             code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/KerrHub/Api.loader/refs/heads/main/Api.lua"))()'
           }
         ]
@@ -1615,13 +1610,19 @@
       }
 
       placeNav.innerHTML = `
-        <button class="chip-btn active" type="button" data-place="all">All</button>
+        <button class="chip-btn active" type="button" data-place="all">All (${scripts.length})</button>
         ${places.map((p) => `<button class="chip-btn" type="button" data-place="${escapeAttr(p.id)}">${escapeHtml(p.name)}</button>`).join("")}
       `;
 
       placeNav.querySelectorAll("[data-place]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activePlace = btn.dataset.place;
+          // Reset category/search filter when picking a specific place so games aren't accidentally hidden
+          if (activePlace !== "all") {
+            activeFilter = "all";
+            searchInput.value = "";
+            document.querySelectorAll(".filters .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+          }
           placeNav.querySelectorAll("[data-place]").forEach((b) => b.classList.toggle("active", b === btn));
           applyFilters();
         });
